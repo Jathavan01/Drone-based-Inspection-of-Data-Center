@@ -1,9 +1,11 @@
 from ultralytics import YOLO
 import os
 
-folder_path = 'C:\\Users\\Costco Markham East\\Desktop\\pythonProject\\datasets\\test\\images'
+# Folder of test images to run the trained model on
+folder_path = './datasets/test/images'
 
-model = YOLO('broken_wire_1.pt')
+# Trained broken-wire detection weights (included in this repository)
+model = YOLO('best.pt')
 
 for filename in os.listdir(folder_path):
     file_path = os.path.join(folder_path, filename)
@@ -11,10 +13,10 @@ for filename in os.listdir(folder_path):
     if os.path.isfile(file_path):
         try:
             results = model(file_path)
-            for i, results in enumerate(results):
-                print(f'Dsiplaying results for image{i + 1}')
-                results.show()
+            for i, result in enumerate(results):
+                print(f'Displaying results for image {i + 1}')
+                result.show()
 
-            input(f'Press enter for next file...')
+            input('Press enter for next file...')
         except Exception as e:
             print(f'Could not open {filename}: {e}')
